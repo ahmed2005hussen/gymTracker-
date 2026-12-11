@@ -1,44 +1,32 @@
 package com.ahmed.Hadidy.security;
 
-import org.springframework.context.annotation.Bean;
-import org.springframework.stereotype.Component;
-
 import java.util.List;
 
-@Component
-public class PathConfig {
+/**
+ * Central place for the public / secured URL patterns.
+ */
+public final class PathConfig {
 
-    //"/", "/*.html","/images/**","/api.js","/style.css","/favicon.ico"
-    //,"/apple-touch-icon*.png", "/*.png","/*.ico"
-
-    @Bean(name = "publicPaths")
-    public List<String> publicPath() {
-        return List.of(
-                // swagger's APIs
-                "/swagger-ui/**",
-                "/api/swagger-ui.html",
-                "/api/v3/api-docs/**",
-                "/swagger-resources/**",
-                "/swagger-ui.html",
-                "/webjars/**"
-
-                // register and login
-        );
+    private PathConfig() {
     }
 
-    @Bean(name = "securePaths")
-    public List<String> privatePath() {
-        return List.of(
-                // My API
-                "/api/diet-plans/**",
-                "/api/workout-plans/{workoutPlanId}/days/{workoutDayId}/exercises/**",
-                "/api/diet-plans/{dietPlanId}/meals/**",
-                "/api/users/me/profile",
-                "/api/supplements/**",
-                "/api/users",
-                "/api/workout-plans/{workoutPlanId}/days/**",
-                "/api/workout-plan/**"
-        );
-    }
+    public static final List<String> PUBLIC_PATHS = List.of(
+            // auth
+            "/api/auth/login",
+            "/api/auth/register",
+            "/api/users/register",
+            // swagger
+            "/ahmed-ui.html",
+            "/swagger-ui/**",
+            "/swagger-ui.html",
+            "/my-api-docs/**",
+            "/v3/api-docs/**",
+            "/swagger-resources/**",
+            "/webjars/**",
+            "/error"
+    );
 
+    public static final List<String> SECURE_PATHS = List.of(
+            "/api/**"
+    );
 }

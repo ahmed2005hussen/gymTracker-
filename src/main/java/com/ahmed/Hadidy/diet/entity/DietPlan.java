@@ -33,7 +33,7 @@ public class DietPlan extends BaseEntity {
     @JoinColumn(name = "profile_id")
     private Profile profile ;
 
-    @OneToMany(mappedBy= "dietPlan")
+    @OneToMany(mappedBy = "dietPlan", cascade = CascadeType.REMOVE, orphanRemoval = true)
     private Set<Meal> meal = new HashSet<>();
 
 

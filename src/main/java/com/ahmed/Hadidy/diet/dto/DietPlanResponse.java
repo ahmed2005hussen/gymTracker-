@@ -16,10 +16,13 @@ public class DietPlanResponse {
 
     private String description;
 
+    private Integer mealsCount;
+
     public DietPlanResponse(DietPlan d) {
         this.id = d.getId();
         this.title = d.getTitle();
         this.description = d.getDescription();
+        this.mealsCount = d.getMeal() == null ? 0 : d.getMeal().size();
     }
 
 }

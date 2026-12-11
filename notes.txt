@@ -1,8 +1,5 @@
 Need to edit:
-    - JWT
-    - Filter
-    - Security
-    - Exception
-    - Docker compose
-    - postman apis
+    - Refresh tokens
+    - postman apis (switch to Bearer token)
     - AOP
+    - Dockerfile for the app

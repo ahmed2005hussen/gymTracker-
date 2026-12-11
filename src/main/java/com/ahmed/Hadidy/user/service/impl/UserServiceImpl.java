@@ -11,6 +11,7 @@ import com.ahmed.Hadidy.user.entity.HadidyUser;
 import com.ahmed.Hadidy.user.repository.UserRepository;
 import com.ahmed.Hadidy.user.service.UserService;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.authentication.password.CompromisedPasswordChecker;
 import org.springframework.security.authentication.password.CompromisedPasswordDecision;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -19,6 +20,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Optional;
 
+@Slf4j
 @RequiredArgsConstructor
 @Service
 public class UserServiceImpl implements UserService {
@@ -38,10 +40,9 @@ public class UserServiceImpl implements UserService {
                 .orElse(null);
         if (u != null) throw new UsernameAlreadyExistsException(userRequest.getUsername());
 
-        CompromisedPasswordDecision decision =
-                compromisedPasswordChecker.check(userRequest.getPassword());
-        if(decision.isCompromised()){
-            throw new CompromisedPasswordException("Choose a strong password") ;
+        if (isCompromised(userRequest.getPassword())) {
+            throw new CompromisedPasswordException(
+                    "This password appeared in a data breach, choose a stronger one");
         }
         String hashedPassword = passwordEncoder.encode(userRequest.getPassword());
 
@@ -52,7 +53,23 @@ public class UserServiceImpl implements UserService {
         return userRepository.save(user);
     }
 
+    /**
+     * Checks the password against HaveIBeenPwned. If the service can't be reached
+     * (offline, firewall...) registration should still work, so we fail open.
+     */
+    private boolean isCompromised(String password) {
+        if (compromisedPasswordChecker == null) return false;
+        try {
+            CompromisedPasswordDecision decision = compromisedPasswordChecker.check(password);
+            return decision != null && decision.isCompromised();
+        } catch (RuntimeException e) {
+            log.warn("Compromised password check skipped: {}", e.getMessage());
+            return false;
+        }
+    }
+
     @Override
+    @Transactional
     public void changePassword(EditPasswordRequest request, String username) {
 
         HadidyUser user = userRepository.findByUsername(username)
@@ -60,6 +77,10 @@ public class UserServiceImpl implements UserService {
                         () -> new UserNotFoundException(username)
                 );
         if (passwordEncoder.matches(request.getOldPass(), user.getPassword())) {
+            if (isCompromised(request.getNewPass())) {
+                throw new CompromisedPasswordException(
+                        "This password appeared in a data breach, choose a stronger one");
+            }
             String newEncodedPassword = passwordEncoder.encode(request.getNewPass());
             user.setPassword(newEncodedPassword);
             userRepository.save(user);

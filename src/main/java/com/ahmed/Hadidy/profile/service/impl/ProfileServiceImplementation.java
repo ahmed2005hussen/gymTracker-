@@ -19,9 +19,12 @@ public class ProfileServiceImplementation implements ProfileService {
     private final ProfileRepository profileRepository;
     private final UserService userService;
 
+    /**
+     * BMI = weight(kg) / height(m)^2. Height may be sent in cm (e.g. 175) or m (1.75).
+     */
     private double calculateBMI(double height, double weight) {
-        return (weight / (height * height));
-
+        double meters = height > 3 ? height / 100.0 : height;
+        return weight / (meters * meters);
     }
 
     @Override
@@ -79,6 +82,7 @@ public class ProfileServiceImplementation implements ProfileService {
     }
 
     @Override
+    @Transactional(readOnly = true)
     public ProfileResponse getProfile(String username) {
 
         HadidyUser user = userService.findByUsername(username).orElseThrow(

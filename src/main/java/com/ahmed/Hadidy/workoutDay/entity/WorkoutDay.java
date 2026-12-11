@@ -45,7 +45,7 @@ public class WorkoutDay extends BaseEntity {
     @JoinColumn(name = "workout_plan_id")
     private WorkoutPlan workoutPlan;
 
-    @OneToMany(mappedBy = "workoutDay")
+    @OneToMany(mappedBy = "workoutDay", cascade = CascadeType.REMOVE, orphanRemoval = true)
     private Set<Exercise> exercises = new HashSet<>();
 
 }

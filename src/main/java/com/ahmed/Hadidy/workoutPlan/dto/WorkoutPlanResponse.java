@@ -18,11 +18,14 @@ public class WorkoutPlanResponse {
 
     private String picture;
 
+    private Integer daysCount;
+
     public WorkoutPlanResponse(WorkoutPlan w) {
         this.id = w.getId();
         this.name = w.getName();
         this.description = w.getDescription();
         this.picture = w.getPicture();
+        this.daysCount = w.getWorkoutDays() == null ? 0 : w.getWorkoutDays().size();
     }
 
 }

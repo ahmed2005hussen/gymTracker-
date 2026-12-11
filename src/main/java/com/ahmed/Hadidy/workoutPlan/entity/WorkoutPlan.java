@@ -31,7 +31,7 @@ public class WorkoutPlan extends BaseEntity {
     @JoinColumn(name = "profile_id")
     private Profile profile;
 
-    @OneToMany(mappedBy = "workoutPlan")
+    @OneToMany(mappedBy = "workoutPlan", cascade = CascadeType.REMOVE, orphanRemoval = true)
     private List<WorkoutDay> workoutDays = new ArrayList<>();
 
     @Column(name = "picture")

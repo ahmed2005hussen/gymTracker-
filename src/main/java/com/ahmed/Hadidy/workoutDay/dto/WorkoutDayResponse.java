@@ -26,6 +26,8 @@ public class WorkoutDayResponse {
 
     private Long workoutPlanId;
 
+    private Integer exercisesCount;
+
     public WorkoutDayResponse(WorkoutDay d) {
 
         this.id = d.getId();
@@ -36,6 +38,7 @@ public class WorkoutDayResponse {
         this.expectedTime = d.getExpectedTime();
         this.image = d.getImage();
         this.workoutPlanId = d.getWorkoutPlan().getId();
+        this.exercisesCount = d.getExercises() == null ? 0 : d.getExercises().size();
     }
 
 }

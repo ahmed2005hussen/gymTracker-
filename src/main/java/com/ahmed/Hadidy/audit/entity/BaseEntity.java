@@ -22,7 +22,7 @@ import java.time.Instant;
 public class BaseEntity {
 
 
-    @Column(name = "CREATED_BY", nullable = false, length = 20, updatable = false)
+    @Column(name = "CREATED_BY", nullable = false, length = 50, updatable = false)
     @CreatedBy
     private String createdBy;
 
@@ -31,7 +31,7 @@ public class BaseEntity {
     @CreationTimestamp
     private Instant createdAt;
 
-    @Column(name = "UPDATED_BY", length = 20, insertable = false)
+    @Column(name = "UPDATED_BY", length = 50, insertable = false)
     @LastModifiedBy
     private String updatedBy;
 

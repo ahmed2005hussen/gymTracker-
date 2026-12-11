@@ -34,6 +34,8 @@ public class ProfileResponse {
 
         private Double bmi ;
 
+        private String username;
+
         public ProfileResponse(Profile p) {
                 this.id = p.getId();
                 this.fullName = p.getFullName();
@@ -46,6 +48,7 @@ public class ProfileResponse {
                 this.profilePicture = p.getProfilePicture();
                 this.gmail = p.getGmail();
                 this.bmi = p.getBmi();
+                this.username = p.getUser() != null ? p.getUser().getUsername() : null;
         }
 
 }

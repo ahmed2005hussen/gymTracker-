@@ -1,0 +1,14 @@
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: hadidy-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: hadidy
+    ports:
+      - "3306:3306"
+    volumes:
+      - hadidy-data:/var/lib/mysql
+
+volumes:
+  hadidy-data:
